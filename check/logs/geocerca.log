@@ -1,0 +1,17 @@
+ss2024-12-28 22:16:46 | INFO | Salida registrada - Vehículo: AXA-931, Grifo: INVERSIONES GARAY S.R.L., Tiempo: 00:02:10
+2024-12-28 22:16:47 | INFO | Salida registrada - Vehículo: H1P-777, Grifo: SHIMA INVERSIONES BARRANCA E.I.R.L., Tiempo: 00:02:11
+2024-12-28 22:17:18 | INFO | Entrada registrada - Vehículo: F8N-701, Grifo: COESTI S.A.
+2024-12-28 22:17:31 | INFO | Entrada registrada - Vehículo: F8N-701, Grifo: COESTI S.A.
+2024-12-28 22:17:45 | INFO | Entrada registrada - Vehículo: F8N-701, Grifo: COESTI S.A.
+2024-12-28 22:18:03 | INFO | Salida registrada - Vehículo: F8N-701, Grifo: COESTI S.A., Tiempo: 00:00:45
+2024-12-28 22:18:36 | INFO | Salida registrada - Vehículo: F8N-701, Grifo: COESTI S.A., Tiempo: 00:01:05
+2024-12-28 22:24:18 | INFO | Salida registrada - Vehículo: F8N-701, Grifo: COESTI S.A., Tiempo: 00:06:33
+2024-12-28 22:45:06 | INFO | Entrada registrada - Vehículo: F8N-701, Grifo: ESTACION DE SERVICIO NIAGARA SRL.
+2024-12-28 22:45:55 | INFO | Salida registrada - Vehículo: F8N-701, Grifo: ESTACION DE SERVICIO NIAGARA SRL., Tiempo: 00:00:49
+2024-12-28 22:47:16 | INFO | Entrada registrada - Vehículo: A4R-790, Grifo: INVERSIONES HUANDOY S.R.L.
+2024-12-28 22:47:43 | INFO | Entrada registrada - Vehículo: A4R-790, Grifo: INVERSIONES HUANDOY S.R.L.
+2024-12-28 22:50:06 | INFO | Entrada registrada - Vehículo: F8N-701, Grifo: TERPEL PERU S.A.C.
+2024-12-28 22:50:07 | INFO | Salida registrada - Vehículo: A4R-790, Grifo: INVERSIONES HUANDOY S.R.L., Tiempo: 00:02:51
+2024-12-28 23:02:50 | ERROR | Error en procesarVehiculos: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'vehiculos_detenidos AS (
+                    SELECT 
+                        ve.' at line 1

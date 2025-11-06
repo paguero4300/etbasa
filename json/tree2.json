@@ -1,0 +1,16 @@
+[{
+    "text":"Alertas",
+    "children":[
+	{
+       "id":"02",
+       "text":"Estados",
+       "url": "crud/estados/index.php"        
+  },
+  {
+    "id":"03",
+    "text":"Alertas",
+    "url": "crud/alertas/index.php"        
+  }
+	
+]
+}]

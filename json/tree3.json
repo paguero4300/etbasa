@@ -1,0 +1,25 @@
+[
+{
+    "text":"Reportes",
+    "children":[
+        
+        {
+        "id":"01",
+        "text":"Viajes",
+        "url": "crud/viajes/index.php"
+        },
+        {
+        "id":"02",
+        "text":"Recorrido",
+        "url": "crud/recorrido/index.php"        
+        },
+        {
+        "id":"03",
+        "text":"Kilometraje",
+        "iconCls":"icon-search",
+        "url": "crud/kilometraje/index.php"        
+        }
+    ]
+}
+
+]

@@ -1,0 +1,35 @@
+[
+	{
+		"id": 1,
+		"text": "Opciones",
+		"children": [
+			 {
+				"id": 12,
+				"text": "Mantenimientos",
+				"children": [
+					{
+						"id": 121,
+						"text": "Dispositivos",
+						"url": "crud/vehiculo/index.php"
+					}, {
+						"id": 122,
+						"text": "Ruta",
+						"url": "crud/ruta/index.php"
+						
+					},
+
+					{
+						"id": 123,
+						"text": "Usuarios",
+						"url": "crud/users/index.php"
+						
+					}
+
+
+				]
+			}
+			
+		
+		]
+	}
+]

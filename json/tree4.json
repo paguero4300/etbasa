@@ -1,0 +1,14 @@
+[
+{
+    "text":"Operaciones",
+    "children":[
+        
+        {
+        "id":"01",
+        "text":"Despachar",
+        "url": "crud/despacho/index.php"
+        }
+    ]
+}
+
+]

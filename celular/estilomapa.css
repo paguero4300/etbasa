@@ -1,0 +1,63 @@
+html, body {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.custom-icon {
+    background: url('celular.png') no-repeat center center;
+    background-size: contain;
+    width: 25px;
+    height: 50px;
+}
+
+.custom-icon .icon-content::after {
+    content: attr(data-padron);
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    font-weight: bold;
+    white-space: nowrap;
+    color: black;
+    background-color: white;
+    padding: 2px 4px;
+    border-radius: 3px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    border: 1px solid black;
+}
+
+
+    .direction-arrow {
+display: inline-block;
+width: 0;
+height: 0;
+border-left: 10px solid transparent;
+border-right: 10px solid transparent;
+}
+
+.direction-arrow {
+display: inline-block;
+width: 0;
+height: 0;
+border-left: 10px solid transparent;
+border-right: 10px solid transparent;
+}
+
+.direction-arrow.up {
+border-bottom: 15px solid blue;  // Flecha que apunta hacia arriba
+}
+
+.direction-arrow.down {
+border-top: 15px solid green;  // Flecha que apunta hacia abajo
+}
+
+.outdated {
+    color: yellow;
+}
+.date-info {
+    font-size: 09px;
+    font-weight: bold;
+}

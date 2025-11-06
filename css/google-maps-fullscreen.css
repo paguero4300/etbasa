@@ -1,0 +1,29 @@
+/* Google Maps fullscreen styling
+-------------------------------------------------- */
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+#map-canvas, #map_canvas {
+  top:50px;
+  height: 100%;
+}
+
+
+#logo
+{
+padding-right:15px;
+
+}
+@media print {
+  html, body {
+    height: auto;
+  }
+
+  #map-canvas, #map_canvas {
+    height: 650px;
+  }
+}

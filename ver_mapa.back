@@ -1,0 +1,167 @@
+<?php
+session_start();
+include_once 'php/dbconnect.php';
+$latitud = $_GET['lat'] ?? '0';
+$longitud = $_GET['lng'] ?? '0';
+$padron = $_GET['padron'] ?? 'Desconocido';
+$idruta=$_SESSION['idruta'];
+$consulta_padron = mysqli_query($con,"select distinct padron,placa,idruta from tblvehiculo where padron like '%$padron%' and  eliminado='1' and estado='1' 
+and idruta in('24','25') order by padron asc");
+$ret = mysqli_fetch_array($consulta_padron);
+$padron = $ret['padron'];
+$placa = $ret['placa'];
+
+function obtenerPuntosRuta($con) {
+  $puntos = [];
+  $idsRutas = ['24', '25'];
+  $sentidos = ['1', '2'];
+
+  foreach ($idsRutas as $idruta) {
+      foreach ($sentidos as $sentido) {
+          $consulta = mysqli_query($con, "SELECT * FROM tblrecorrido WHERE idruta='$idruta' AND sentido='$sentido'");
+          $puntosRuta = [];
+          while ($fila = mysqli_fetch_assoc($consulta)) {
+              if (is_numeric($fila['latitud']) && is_numeric($fila['longitud'])) {
+                  $puntosRuta[] = ['lat' => floatval($fila['latitud']), 'lng' => floatval($fila['longitud'])];
+              }
+          }
+          $puntos[$idruta][$sentido] = $puntosRuta;
+      }
+  }
+
+  return $puntos;
+}
+
+$puntosRutas = obtenerPuntosRuta($con);
+?>
+
+<!DOCTYPE html>
+<html style="height:100%;">
+<head>
+  <title>Ver Mapa</title>
+  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyArZ_8sgvoEYMsK-aWMsl_yVzrktawNo5k"></script>
+  <style>
+    body, html {
+      height: 100%;
+      margin: 0;
+    }
+    #map {
+      height: 100%;
+      width: 100%;
+    }
+
+    .rectangle {
+        width: auto; /* Ancho automático */
+        height: auto; /* Altura automática */
+        padding: 15px; /* Más espacio interior */
+        background: #303F9F;
+        color: #FFFFFF;
+        font-size: 14px; /* Tamaño de fuente más grande */
+        border-radius: 3px; /* Bordes redondeados */
+        box-shadow: 0 2px 6px rgba(0,0,0,.3); /* Sombra para darle profundidad */
+        position: absolute;
+        top: 10px; /* Posición ajustada */
+        left: 10px; /* Posición ajustada */
+        z-index: 1000;
+    }
+
+    .route-description {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background-color: white;
+            border: 1px solid black;
+            padding: 10px;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+        }
+
+        .route-color {
+            width: 20px;
+            height: 20px;
+            display: inline-block;
+            margin-right: 5px;
+            border: 1px solid #000;
+        }
+
+        .color-red { background-color: red; }
+        .color-yellow { background-color: yellow; }
+        .color-purple { background-color: purple; }
+        .color-orange { background-color: orange; }
+
+  </style>
+</head>
+<body>
+
+ 
+
+
+<div class="rectangle">
+<?php
+  echo "PADRON : " . $padron . "<br/>";
+  echo "PLACA  : " . $placa. "<br/>";
+?>
+</div>
+
+
+
+<div id="map"></div>
+
+<div class="route-description">
+        <div><strong>Descripción de Ruta</strong></div>
+        <div>RUTA 4210</div>
+        <div><span class="route-color color-red"></span> IDA</div>
+        <div><span class="route-color color-yellow"></span> VUELTA</div>
+        <div>RUTA IM57</div>
+        <div><span class="route-color color-purple"></span> IDA</div>
+        <div><span class="route-color color-orange"></span> VUELTA</div>
+</div>
+
+<script>
+  function initMap() {
+    // Opciones del mapa
+    var mapOptions = {
+      center: new google.maps.LatLng(<?php echo $latitud; ?>, <?php echo $longitud; ?>),
+      zoom: 15,
+      mapTypeId: google.maps.MapTypeId.ROADMAP
+    };
+
+    // Crear el mapa
+    var map = new google.maps.Map(document.getElementById('map'), mapOptions);
+
+    // Crear un marcador
+    var marker = new google.maps.Marker({
+      position: new google.maps.LatLng(<?php echo $latitud; ?>, <?php echo $longitud; ?>),
+      map: map,
+      title: 'Padrón: <?php echo htmlspecialchars($padron, ENT_QUOTES); ?>'
+    });
+
+    function dibujarRuta(puntos, color) {
+            var ruta = new google.maps.Polyline({
+                path: puntos,
+                geodesic: true,
+                strokeColor: color,
+                strokeOpacity: 1.0,
+                strokeWeight: 3
+            });
+            ruta.setMap(map);
+        }
+
+        var puntosRutas = <?php echo json_encode($puntosRutas); ?>;
+
+        dibujarRuta(puntosRutas['24']['1'], 'purple'); 
+        dibujarRuta(puntosRutas['24']['2'], 'orange'); // Color para ruta 24 sentido 2
+        dibujarRuta(puntosRutas['25']['1'], 'red');
+        dibujarRuta(puntosRutas['25']['2'], 'yellow');
+
+  }
+
+
+  // Iniciar el mapa cuando se carga la ventana
+  google.maps.event.addDomListener(window, 'load', initMap);
+
+
+</script>
+
+</body>
+</html>
